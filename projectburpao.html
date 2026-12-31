@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apúntate al server de Project Zomboid</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fondo:#14191d;--panel:#222b31;--borde:#3a474f;--texto:#fff;--suave:#b7c4cc;--rojo:#cc003a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:var(--fondo);color:var(--texto);font:17px/1.6 Nunito,system-ui,sans-serif;padding-bottom:64px}
+.ticker{position:sticky;top:0;z-index:3;background:#111;text-align:center;padding:10px 16px;font-weight:700}
+.portal{position:relative;background:linear-gradient(#0b0f12dd,transparent 25%,transparent 70%,var(--fondo)),url(fondo.jpg) center/cover,radial-gradient(circle at 55% 35%,#9cc7dc,#4a7291 45%,#1d3045)}
+.portal::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 37px,#ffffff1f 37px 38px,transparent 38px 71px)}
+nav,.hero{position:relative;max-width:1200px;margin:auto;padding:0 24px}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:20px}
+nav strong,nav a,h1,h2,h3,.cajas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.06em}
+nav strong{font-size:2.2rem;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-size:1.25rem}
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between;min-height:min(620px,80vh);padding-bottom:64px}
+h1{font-size:clamp(3.2rem,9vw,5.8rem);line-height:.95;max-width:10ch;text-shadow:3px 4px 8px #000a}
+.cajas{display:grid;gap:10px;flex:0 1 290px}
+.cajas a{display:block;padding:16px 22px;color:#fff;text-decoration:none;box-shadow:0 4px 14px #0007;font-size:1.15rem;transition:filter .15s}
+.cajas a:hover{filter:brightness(1.18)}
+.cajas b{display:block;font-weight:400;font-size:2rem;line-height:1.1}
+.c1{background:#2f3b43}.c2{background:var(--rojo)}.c3{background:#471666}
+main{max-width:760px;margin:auto;padding:0 20px}
+h2{font-size:3.2rem;line-height:1;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;background:linear-gradient(100deg,var(--rojo) 70%,transparent) left 62%/11rem 6px no-repeat;text-shadow:2px 3px 4px #000}
+.carrusel{display:grid;margin-top:24px;padding:20px 24px;background:var(--panel);border-left:5px solid var(--rojo);text-align:center}
+.slide{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s}
+.slide.on{visibility:visible;opacity:1}
+.slide h3{font-size:1.8rem}
+.slide p{color:var(--suave)}
+.puntos{display:flex;gap:8px;margin-top:12px;justify-content:center}
+.puntos button{width:34px;height:8px;padding:0;border:0;background:var(--borde)}
+.puntos button[aria-current=true]{background:var(--rojo)}
+.pack{margin-top:48px;background:var(--panel)}
+.pack img{display:block;width:100%;height:auto}
+.pack div{padding:24px}
+summary{cursor:pointer;font-weight:700;margin:14px 0}
+.mods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mods span{background:var(--fondo);padding:3px 12px;font-size:.88rem}
+.steam{display:inline-block;background:#471666;color:#fff;padding:10px 20px;text-decoration:none;font-weight:700}
+form{margin:48px 0;padding:24px;background:var(--panel)}
+label{display:block;margin-bottom:10px;font-weight:700}
+.fila{display:flex;flex-wrap:wrap;gap:10px}
+input,.fila button{font:inherit;padding:13px 18px;border:1px solid var(--borde)}
+input{flex:1 1 220px;background:var(--fondo);color:#fff}
+.fila button{background:var(--rojo);border-color:var(--rojo);color:#fff;font-weight:700;cursor:pointer}
+input:disabled,.fila button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#estado{min-height:1.6em;margin-top:12px;color:var(--suave)}
+ol{list-style:none;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+li{counter-increment:n;background:var(--panel);padding:12px 16px;overflow-wrap:anywhere}
+li::before{content:counter(n);color:var(--rojo);font-weight:700;margin-right:12px}
+li.yo{outline:2px solid var(--rojo)}
+#vacio{color:var(--suave)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
+.portal{overflow:hidden}
+.portal::before{inset:-200px 0 0;animation:lluvia .5s linear infinite}
+@keyframes lluvia{to{transform:translate(-52px,195px)}}
+.portal::after{content:"";position:absolute;bottom:-60px;left:-50%;width:200%;height:220px;pointer-events:none;background:radial-gradient(closest-side,#cfe3ee55,transparent) 0 0/34% 100%;animation:niebla 22s linear infinite alternate}
+@keyframes niebla{to{transform:translateX(22%)}}
+.zombi{position:absolute;bottom:-4px;left:0;width:56px;fill:#0a0f14;pointer-events:none;animation:andar linear infinite}
+.zombi g{transform-origin:30px 110px;animation:tambaleo 1.3s ease-in-out infinite alternate}
+@keyframes andar{from{transform:translateX(-90px) scale(var(--e))}to{transform:translateX(100vw) scale(var(--e))}}
+@keyframes tambaleo{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
+h1 span{display:inline-block;animation:golpe .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.14s)}
+@keyframes golpe{from{opacity:0;transform:translateY(-60px) scale(1.7) rotate(-6deg)}}
+.cajas a{animation:entra .6s both;transition:filter .15s,translate .2s}
+.cajas a:nth-child(2){animation:entra .6s .15s both,latido 1.8s 1.2s infinite}
+.cajas a:nth-child(3){animation-delay:.3s}
+.cajas a:hover{translate:-10px 0}
+@keyframes entra{from{opacity:0;transform:translateX(80px)}}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 #cc003acc}60%{box-shadow:0 0 0 16px #cc003a00}}
+.ticker{animation:alarma 2s ease-in-out infinite}
+@keyframes alarma{50%{background:#7d0b27}}
+.oculto{opacity:0;transform:translateY(50px)}
+.revela{transition:opacity .7s,transform .7s}
+.pack img{transition:transform .5s}
+.pack{overflow:hidden}
+.pack a:hover img{transform:scale(1.05)}
+li{animation:entra .5s both}
+.chispa{position:fixed;width:9px;height:9px;background:var(--rojo);border-radius:50%;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.zombi{display:none}}
+.barra{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--rojo);transform-origin:left;transform:scaleX(0);z-index:10}
+.linterna{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle 260px at var(--x,50%) var(--y,40%),#ffe9b014,transparent 60%,#0008)}
+.mira{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid #fff;border-radius:50%;pointer-events:none;z-index:11;opacity:0;transition:width .2s,height .2s,margin .2s,border-color .2s,background .2s}
+.mira.activa{width:58px;height:58px;margin:-29px;border-color:var(--rojo);background:#cc003a33}
+.cajas a,.steam,.fila button,nav a{position:relative;overflow:hidden}
+.cajas a::after,.steam::after,.fila button::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg)}
+.cajas a:hover::after,.steam:hover::after,.fila button:hover:enabled::after{left:130%;transition:left .6s}
+nav a{background:linear-gradient(var(--rojo),var(--rojo)) left bottom/0 3px no-repeat;transition:background-size .3s}
+nav a:hover{background-size:100% 3px}
+li,.mods span{transition:translate .2s,box-shadow .2s,background .2s}
+li:hover{translate:0 -5px;box-shadow:0 8px 22px #cc003a66}
+.mods span:hover{background:var(--rojo);translate:0 -3px}
+details[open] .mods span{animation:entra .4s both;animation-delay:calc(var(--i)*40ms)}
+#mapa{margin-top:48px}
+.mapa{width:100%;height:70vh;min-height:380px;border:3px solid var(--borde);background:#000;margin-bottom:14px}
+.abre{position:fixed;right:18px;bottom:18px;z-index:8;background:var(--rojo);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:700 1rem Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 20px #000a}
+.chat{position:fixed;right:18px;bottom:80px;z-index:8;width:min(340px,calc(100vw - 36px));background:var(--panel);border:1px solid var(--borde);box-shadow:0 12px 40px #000c;padding:14px}
+.chat[hidden]{display:none}
+.msgs{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.msgs p{padding:8px 12px;background:var(--fondo);align-self:flex-start;max-width:88%;overflow-wrap:anywhere}
+.msgs p.mio{background:var(--rojo);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.85rem;background:var(--fondo);color:#fff;border:1px solid var(--borde);padding:4px 10px;cursor:pointer}
+.chat input{width:100%;margin-top:8px;flex:none}
+.marco{position:relative;border:3px solid var(--borde);background:#26332a}
+#knox{display:block;width:100%;height:70vh;min-height:420px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:38px;height:38px;font-size:1.3rem;background:#111;color:#fff;border:1px solid var(--borde);cursor:pointer}
+.ficha{background:var(--panel);border-left:5px solid var(--rojo);padding:14px 20px;margin:10px 0}
+.ficha h3{font-size:1.8rem}
+.ciudades{display:flex;flex-wrap:wrap;gap:8px}
+.ciudades button{font:inherit;background:var(--panel);color:#fff;border:1px solid var(--borde);padding:6px 14px;cursor:pointer}
+.ciudades button:hover{background:var(--rojo)}
+:root{--fondo:#0e1418;--panel:#172026;--borde:#2b3a43;--texto:#eef1ee;--suave:#a9bac2;--rojo:#c8102e;--sale:cubic-bezier(.23,1,.32,1)}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+button,.cajas a,.steam{transition:transform .16s var(--sale),background-color .2s,border-color .2s,filter .2s}
+button:active,.cajas a:active,.steam:active{transform:scale(.97)!important}
+main{max-width:1120px;padding-inline:24px}
+nav{border-bottom:1px solid #ffffff26}
+nav strong{font-size:1.9rem}
+.hero{min-height:min(640px,82vh);align-items:center}
+h1{max-width:9ch;font-size:clamp(3.6rem,11vw,7.5rem);letter-spacing:.02em}
+.cajas{flex-basis:320px;gap:12px}
+.cajas a{border-radius:4px;box-shadow:none}
+.c1,.c3{background:#0e1418b8;border:1px solid #ffffff33}
+.carrusel{border:0;border-block:1px solid var(--borde);background:none;margin:0;padding:28px 0}
+section,.pack,#mapa,form{margin-block:96px}
+h2{font-size:clamp(2.6rem,6vw,4rem);background:none;text-shadow:none;max-width:none}
+.pack{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center;gap:8px;background:none}
+.pack img{border-radius:8px}
+#mapa{margin-inline:0}
+.marco{border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.ficha{border:0;background:none;padding:16px 0}
+.ciudades button{border-radius:99px}
+form{max-width:720px;border:1px solid var(--borde);border-radius:8px;padding:32px}
+input,.fila button{border-radius:4px}
+#gente{max-width:none}
+ol{max-width:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0 24px}
+li{background:none;border-bottom:1px solid var(--borde);padding:14px 0}
+li:hover{box-shadow:none;translate:4px 0}
+#vacio{max-width:none}
+.revela{transition:opacity .5s var(--sale),transform .5s var(--sale)}
+.chat,.abre{border-radius:8px}
+@media(max-width:600px){section,.pack,#mapa,form{margin-block:64px}form{padding:20px}}
+</style>
+</head>
+<body>
+<div class="ticker">Quedan pocas horas para apuntarse. No te quedes fuera del server.</div>
+<div class="portal">
+  <nav><strong>Server Zomboid</strong><a href="#form">Apuntarse</a><a href="#pack">Mods</a><a href="#gente">Supervivientes</a><a href="#mapa">Mapa</a><a href="encuesta.html">Encuesta</a></nav>
+  <div class="hero">
+    <h1>Últimas plazas para sobrevivir</h1>
+    <div class="cajas">
+      <a class="c1" href="#gente">Mira quién viene<b>Supervivientes</b></a>
+      <a class="c2" href="#form"><b>Apuntarme</b>Antes de que cerremos la lista</a>
+      <a class="c3" href="#pack"><b>Pack de mods</b>20 mods para Build 42</a>
+    </div>
+  </div>
+</div>
+<main>
+  <div class="carrusel" aria-roledescription="carrusel">
+        <div class="slide on"><h3>Se acaba el tiempo</h3><p>Si no estás en la lista, te quedas fuera de la horda.</p></div>
+        <div class="slide"><h3>20 mods en primera persona</h3><p>Zomboid como no lo has visto, con Viewpoint.</p></div>
+        <div class="slide"><h3>Trae a tu gente</h3><p>Cuantos más seamos, más duraremos. O no.</p></div>
+        <div class="puntos"></div>
+      </div>
+
+  <section class="pack" id="pack">
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866655395" target="_blank" rel="noopener"><img src="portada.jpg" width="1254" height="1254" alt="Portada del pack de mods de Project Zomboid" loading="lazy"></a>
+    <div>
+      <h2>Pack de mods</h2>
+      <p>Project Zomboid Viewpoint: 20 mods para Build 42, en primera y tercera persona. ZombieBuddy necesita una instalación manual, mira sus instrucciones.</p>
+      <details><summary>Ver los 20 mods</summary><p class="mods"><span>ZombieBuddy</span><span>6282 3D models for Viewpoint</span><span>Project Viewpoint</span><span>3D Fences</span><span>True Weathers &amp; Lighting</span><span>Recoil &amp; ADS</span><span>3D Blood VFX</span><span>Roofs (WIP)</span><span>Extended Support</span><span>Viewpoint QOL</span><span>Interface</span><span>Isometric No More</span><span>Vehicle Interiors</span><span>Ceiling Lights</span><span>Compass</span><span>Immersive Map</span><span>Lowpoly Tree Pack</span><span>Kentucky Nights</span><span>Visible Loot</span><span>Right Click Fix</span></p></details>
+      <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866655395" target="_blank" rel="noopener">Abrir en Steam</a>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <h2>Mapa de Knox County</h2>
+    <div class="marco">
+      <div id="knox" role="img" aria-label="Mapa 3D de Knox County"></div>
+      <div class="zoom"><button type="button" data-z="0.7" aria-label="Acercar">+</button><button type="button" data-z="1.4" aria-label="Alejar">−</button><button type="button" data-z="0" aria-label="Ver todo">⟲</button></div>
+    </div>
+    <div class="ficha" aria-live="polite"><h3>Elige una ciudad</h3><p>Arrastra para girar, usa la rueda para el zoom, clic derecho para moverte y pulsa en un nombre.</p></div>
+    <div class="ciudades"></div>
+  </section>
+
+  <form id="form">
+    <label for="nombre">Tu nombre (solo te puedes apuntar una vez)</label>
+    <div class="fila">
+      <input id="nombre" maxlength="20" autocomplete="nickname" required disabled>
+      <button id="boton" disabled>Me apunto</button>
+    </div>
+    <p id="estado" role="status">Conectando…</p>
+  </form>
+
+  <h2 id="gente"><span>Supervivientes</span><span id="total">0</span></h2>
+  <ol id="lista"></ol>
+  <p id="vacio">Todavía no hay nadie. Sé el primero en entrar en Knox County.</p>
+</main>
+
+<script type="module">
+// Configuración de tu proyecto de Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyAuzdiKqJ91E_DrF64EAmLNsCL8yGJG1VY",
+  authDomain: "projectzomboid-c6d71.firebaseapp.com",
+  projectId: "projectzomboid-c6d71",
+  appId: "1:723683985366:web:9c4b33e25ff8eed7ee8677"
+};
+
+const $ = id => document.getElementById(id);
+const estado = t => $("estado").textContent = t;
+let apuntado = false;
+
+function pintar(gente, miId) {
+  $("lista").replaceChildren(...gente.map(p => {
+    const li = document.createElement("li");
+    li.textContent = p.nombre + (p.id === miId ? " (tú)" : "");
+    if (p.id === miId) li.className = "yo";
+    return li;
+  }));
+  $("total").textContent = gente.length;
+  $("vacio").hidden = gente.length > 0;
+  apuntado = gente.some(p => p.id === miId);
+  $("nombre").disabled = $("boton").disabled = apuntado;
+  estado(!firebaseConfig.projectId ? "Modo de prueba: falta configurar Firebase. Esta lista solo se ve en este dispositivo." : apuntado ? "Ya estás dentro. Ve afilando el hacha." : "");
+}
+
+function alEnviar(guardar) {
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (apuntado) return;
+    const nombre = $("nombre").value.trim().replace(/\s+/g, " ");
+    if (!/^[\p{L}\p{N}][\p{L}\p{N} _.\-]{1,19}$/u.test(nombre))
+      return estado("Usa de 2 a 20 letras o números, empezando por uno de ellos.");
+    $("boton").disabled = true;
+    estado("Apuntando…");
+    try { await guardar(nombre); }
+    catch (err) {
+      console.error(err);
+      $("boton").disabled = false;
+      estado("No se ha podido apuntar. Puede que ese nombre ya esté cogido: prueba con otro.");
+    }
+  });
+}
+
+async function arrancar() {
+  if (!firebaseConfig.projectId) {
+    // Modo de prueba: la lista solo se ve en este navegador
+    let gente = [];
+    try { gente = JSON.parse(localStorage.getItem("pz-demo")) || []; } catch {}
+    pintar(gente, "yo");
+    alEnviar(async nombre => {
+      gente = [{ id: "yo", nombre }];
+      try { localStorage.setItem("pz-demo", JSON.stringify(gente)); } catch {}
+      pintar(gente, "yo");
+    });
+    return;
+  }
+
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+  const [{ initializeApp }, auth, db] = await Promise.all(
+    ["app", "auth", "firestore"].map(m => import(base + m + ".js")));
+  const app = initializeApp(firebaseConfig);
+  const { user } = await auth.signInAnonymously(auth.getAuth(app));
+  const fs = db.getFirestore(app);
+
+  db.onSnapshot(
+    db.query(db.collection(fs, "apuntados"), db.orderBy("fecha")),
+    snap => pintar(snap.docs.map(d => ({ id: d.id, ...d.data() })), user.uid),
+    err => { console.error(err); estado("No se puede leer la lista. Revisa las reglas de Firestore."); }
+  );
+
+  alEnviar(nombre => {
+    const clave = nombre.toLowerCase();
+    const lote = db.writeBatch(fs);
+    lote.set(db.doc(fs, "apuntados", user.uid), { nombre, clave, fecha: db.serverTimestamp() });
+    lote.set(db.doc(fs, "nombres", clave), { uid: user.uid });
+    return lote.commit();
+  });
+}
+
+arrancar().catch(err => {
+  console.error(err);
+  estado("No se ha podido conectar. Recarga la página o revisa la configuración.");
+});
+</script>
+<script>
+const slides=document.querySelectorAll(".slide"),puntos=document.querySelector(".puntos"),carrusel=document.querySelector(".carrusel");
+let actual=0;
+function ver(i){actual=i;slides.forEach((d,j)=>{d.classList.toggle("on",i===j);puntos.children[j].setAttribute("aria-current",i===j)})}
+slides.forEach((_,i)=>{const b=document.createElement("button");b.type="button";b.ariaLabel="Aviso "+(i+1);b.onclick=()=>ver(i);puntos.append(b)});
+ver(0);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  setInterval(()=>{if(!carrusel.matches(":hover,:focus-within"))ver((actual+1)%slides.length)},4500);
+</script>
+<script>
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const h1=document.querySelector("h1");
+  h1.innerHTML=h1.textContent.trim().split(" ").map((p,i)=>`<span style="--i:${i}">${p}</span>`).join(" ");
+
+  const portal=document.querySelector(".portal");
+  [[18,0,1],[26,-9,.75],[32,-21,.9],[23,-15,.6]].forEach(([dur,retraso,escala])=>{
+    portal.insertAdjacentHTML("beforeend",`<svg class="zombi" viewBox="0 0 60 115" aria-hidden="true" style="--e:${escala};animation-duration:${dur}s;animation-delay:${retraso}s"><g><circle cx="33" cy="14" r="11"/><path d="M22 27h18l3 14 17 3v7l-20-1-2 17 10 45h-10l-9-34-7 35H12l8-48-2-20-7 22-6-2 9-32z"/></g></svg>`);
+  });
+
+  const ver=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.remove("oculto");ver.unobserve(e.target)}
+  }),{threshold:.1});
+  document.querySelectorAll(".carrusel,.pack,form,#gente").forEach(el=>{el.classList.add("revela","oculto");ver.observe(el)});
+
+  document.querySelector("#boton").addEventListener("click",e=>{
+    for(let i=0;i<28;i++){
+      const c=document.createElement("i");c.className="chispa";
+      c.style.left=e.clientX+"px";c.style.top=e.clientY+"px";
+      document.body.append(c);
+      const a=Math.random()*6.28,d=40+Math.random()*110;
+      c.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) scale(.2)`,opacity:0}],800).onfinish=()=>c.remove();
+    }
+  });
+}
+</script>
+<script>
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const crea=c=>{const d=document.createElement("div");d.className=c;d.ariaHidden=true;document.body.append(d);return d};
+  const barra=crea("barra"),zona=document.querySelector(".hero"),titulo=document.querySelector("h1");
+  document.querySelectorAll(".mods span").forEach((m,i)=>m.style.setProperty("--i",i));
+  addEventListener("scroll",()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    barra.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+    titulo.style.translate=`0 ${Math.min(scrollY,600)*.25}px`;
+    zona.style.opacity=Math.max(.2,1-scrollY/900);
+  },{passive:true});
+
+  if(matchMedia("(pointer: fine)").matches){
+    const luz=crea("linterna"),mira=crea("mira");
+    addEventListener("pointermove",e=>{
+      luz.style.setProperty("--x",e.clientX+"px");luz.style.setProperty("--y",e.clientY+"px");
+      mira.style.opacity=1;mira.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+      mira.classList.toggle("activa",!!e.target.closest("a,button,summary,input,li"));
+    });
+    document.querySelectorAll(".cajas a,.steam,.fila button").forEach(b=>{
+      b.addEventListener("pointermove",e=>{
+        const r=b.getBoundingClientRect();
+        b.style.transform=`translate(${(e.clientX-r.x-r.width/2)*.08}px,${(e.clientY-r.y-r.height/2)*.2}px)`;
+      });
+      b.addEventListener("pointerleave",()=>b.style.transform="");
+    });
+  }
+}
+</script>
+<button class="abre" type="button" aria-expanded="false">Chat</button>
+<div class="chat" role="dialog" aria-label="Chat de ayuda" hidden>
+  <div class="msgs" aria-live="polite"><p>Soy el bot del server. Pregúntame por los mods, el mapa, la encuesta o cómo apuntarte.</p></div>
+  <div class="chips"><button type="button">¿Cómo me apunto?</button><button type="button">¿Qué mods hay?</button><button type="button">¿Quién viene?</button><button type="button">Encuesta</button></div>
+  <input placeholder="Escribe y pulsa Intro" maxlength="120" aria-label="Tu pregunta">
+</div>
+<script>
+{
+  const panel=document.querySelector(".chat"),abre=document.querySelector(".abre"),msgs=panel.querySelector(".msgs"),campo=panel.querySelector("input");
+  const respuestas=[
+    [/zombiebuddy|instal/,()=>"ZombieBuddy necesita instalación manual: sigue las instrucciones de su página de Steam."],
+    [/mod/,()=>"Son 20 mods para Build 42, con Viewpoint. Tienes la lista en la sección Pack de mods."],
+    [/quien|cuant|lista|viene/,()=>{const n=[...document.querySelectorAll("#lista li")].map(l=>l.textContent);return n.length?"Apuntados ("+n.length+"): "+n.join(", "):"Todavía no veo a nadie en la lista."}],
+    [/apunt|unir|entrar/,()=>"Escribe tu nombre en el formulario y pulsa Me apunto. Solo se puede una vez."],
+    [/mapa|donde/,()=>"Tienes el mapa interactivo en la sección Mapa. La ciudad se decide en la encuesta."],
+    [/encuesta|vot|ciudad/,()=>"La encuesta está en el menú de arriba, o en encuesta.html."],
+    [/cuando|hora|fecha|ip|contrase/,()=>"Eso no lo sé. Pregúntale a quien monta el server."],
+    [/hola|buenas/,()=>"Buenas, superviviente."]
+  ];
+  const di=(t,mio)=>{const p=document.createElement("p");p.textContent=t;if(mio)p.className="mio";msgs.append(p);msgs.scrollTop=msgs.scrollHeight};
+  const pregunta=t=>{di(t,true);const q=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const r=respuestas.find(x=>x[0].test(q));setTimeout(()=>di(r?r[1]():"Esa no me la sé. Prueba con mods, mapa, encuesta o apuntarse."),350)};
+  abre.onclick=()=>{panel.hidden=!panel.hidden;abre.setAttribute("aria-expanded",!panel.hidden)};
+  panel.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>pregunta(b.textContent));
+  campo.onkeydown=e=>{if(e.key==="Enter"&&campo.value.trim()){pregunta(campo.value.trim());campo.value=""}};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const caja=document.getElementById("knox"),ficha=document.querySelector(".ficha"),botones=document.querySelector(".ciudades");
+const C=[
+["Muldraugh",10754,9926,45,"Media","Pueblo alargado junto a la carretera, con almacenes y maderera."],
+["West Point",11654,6864,70,"Alta","Muy densa, a orillas del Ohio. Armería, policía y GigaMart."],
+["Rosewood",8300,11560,35,"Baja","Pequeña y tranquila. Parque de bomberos y prisión."],
+["Riverside",6300,5450,50,"Media","Junto al río, con club de campo."],
+["Louisville",12700,1900,260,"Extrema","La gran ciudad: muchísimo botín y muchísimos zombis."],
+["March Ridge",10100,12750,35,"Media","Zona residencial de ambiente militar."],
+["Fallas Lake",7300,8300,18,"Baja","Núcleo pequeño en mitad del campo."],
+["Echo Creek",3590,10950,18,"Baja","Pueblo de granjas, nuevo en la Build 42."],
+["Ekron",700,9800,18,"Baja","Pueblo pequeño del extremo oeste."],
+["Irvington",2450,14180,30,"Media","Al suroeste, con circuito de carreras."],
+["Brandenburg",2100,6070,55,"Alta","Ciudad del oeste junto al río."]];
+if(!window.THREE){caja.textContent="No se ha podido cargar el mapa 3D. Recarga la página."}else try{
+const T=THREE,escena=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.1,1000),ren=new T.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));caja.append(ren.domElement);
+const cielo=new T.Color(0x6f93ab);escena.background=cielo;escena.fog=new T.Fog(cielo,120,380);
+const amb=new T.HemisphereLight(0xdfefff,0x304030,.8),sol=new T.DirectionalLight(0xffffff,.8);sol.position.set(60,90,30);escena.add(amb,sol);
+const P=(x,y)=>new T.Vector3(x/100-70,0,y/100-78);
+const mat=c=>new T.MeshLambertMaterial({color:c});
+const suelo=new T.Mesh(new T.PlaneGeometry(600,600),mat(0x40593a));suelo.rotation.x=-Math.PI/2;escena.add(suelo);
+const cubo=new T.BoxGeometry(1,1,1);
+const segmento=(a,b,ancho,alto,m)=>{const d=b.clone().sub(a),s=new T.Mesh(cubo,m);s.scale.set(d.length()+ancho*.6,alto,ancho);s.position.copy(a).addScaledVector(d,.5);s.position.y=alto/2;s.rotation.y=-Math.atan2(d.z,d.x);escena.add(s)};
+const linea=(pts,ancho,alto,m)=>{for(let i=1;i<pts.length;i++)segmento(P(...pts[i-1]),P(...pts[i]),ancho,alto,m)};
+const agua=mat(0x3b7ea8),asfalto=mat(0x2b2f33);
+linea([[-2000,5200],[2100,5500],[4200,4500],[6300,4800],[8800,6000],[11600,6300],[12000,3500],[12300,-1500]],4,.12,agua);
+[[[12700,1900],[11654,6864],[10754,9926],[10100,12750]],[[2100,6070],[6300,5450],[11654,6864]],[[700,9800],[3590,10950],[8300,11560],[10754,9926]],[[3590,10950],[2450,14180]],[[6300,5450],[7300,8300],[8300,11560]]].forEach(r=>linea(r,.7,.2,asfalto));
+let semilla=7;const azar=()=>(semilla=(semilla*16807)%2147483647)/2147483647;
+const o=new T.Object3D(),col=new T.Color();
+const nube=(geo,n,colores,pon)=>{const m=new T.InstancedMesh(geo,mat(0xffffff),n);m.frustumCulled=false;for(let i=0;i<n;i++){pon(o,i);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.set(colores[i%colores.length]))}escena.add(m);return m};
+const R=c=>Math.sqrt(c[3])*.9;
+const vias=[[[12700,1900],[11654,6864],[10754,9926],[10100,12750]],[[2100,6070],[6300,5450],[11654,6864]],[[700,9800],[3590,10950],[8300,11560],[10754,9926]],[[3590,10950],[2450,14180]],[[6300,5450],[7300,8300],[8300,11560]]].flatMap(r=>r.slice(1).map((b,i)=>new T.Line3(P(...r[i]),P(...b))));
+const tmp=new T.Vector3(),libre=(x,z)=>vias.every(l=>l.closestPointToPoint(tmp.set(x,0,z),true,new T.Vector3()).distanceTo(tmp)>1.3);
+const cajas={},pon=(color,x,y,z,sx,sy,sz)=>(cajas[color]=cajas[color]||[]).push([x,y,z,sx,sy,sz]);
+const sitios={Muldraugh:["Escuela","Iglesia","Cafetería","Licorería","Dentista","Tienda de barrio"],"West Point":["Armería","Policía","GigaMart","Farmacia"],Rosewood:["Bomberos","Prisión","Ferretería"],Riverside:["Club de campo","Ferretería","Armería"],Louisville:["Hospital","Centro comercial","Policía","Armería"],"March Ridge":["Escuela","Tienda"],"Fallas Lake":["Iglesia"],"Echo Creek":["Gasolinera","Armería"],Ekron:["Armería","Electrónica"],Irvington:["Circuito","GigaMart"],Brandenburg:["Comisaría","Puerto"]};
+const rotulos=[],arboles=[],paredes=[0xe8e2d4,0x9c5a48,0x8fa7b8,0xd8c38f],paso=1.7;
+C.forEach(c=>{const p=P(c[1],c[2]),r=R(c),n=Math.ceil(r/paso),parcelas=[];
+  for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const x=p.x+i*paso,z=p.z+j*paso;if(Math.hypot(i*paso,j*paso)<=r&&libre(x,z))parcelas.push([x,z])}
+  parcelas.forEach(([x,z])=>{
+    pon(0x787d7c,x,.03,z,paso,.04,paso);pon(azar()<.8?0x55723f:0x8c8259,x,.06,z,1.35,.04,1.35);
+    const w=.6+azar()*.35,f=.55+azar()*.35,color=paredes[azar()*4|0],hx=x+(azar()-.5)*.2,hz=z+(azar()-.5)*.2,h=c[3]>100&&Math.hypot(x-p.x,z-p.z)<r*.35?1+azar()*3:.28;
+    if(h>.5){pon(color,hx,h/2,hz,w+.2,h,f+.2);pon(0x3d4246,hx,h+.04,hz,w+.3,.08,f+.3)}
+    else{pon(0xb08a62,hx,.1,hz,w,.04,f);
+      for(const [dx,dz,sx,sz] of [[0,-f/2,w,.05],[0,f/2,w,.05],[-w/2,0,.05,f],[w/2,0,.05,f],[w*.1,-f*.15,.04,f*.7]])pon(color,hx+dx,.24,hz+dz,sx,h,sz)}
+    if(azar()<.6)arboles.push([x+.55,z-.55+azar()*.3]);
+  });
+  (sitios[c[0]]||[]).forEach((nombre,i,a)=>{const q=parcelas[Math.floor((i+.5)*parcelas.length/a.length)];if(!q)return;
+    pon(0xd9a441,q[0],.35,q[1],1.3,.55,1.1);pon(0x8a2f2a,q[0],.66,q[1],1.38,.08,1.18);rotulos.push([nombre,q[0],q[1],p])});
+});
+Object.entries(cajas).forEach(([color,l])=>nube(cubo,l.length,[+color],(o,i)=>{const [x,y,z,a,b,d]=l[i];o.position.set(x,y,z);o.scale.set(a,b,d);o.rotation.set(0,0,0)}));
+nube(new T.IcosahedronGeometry(.25),arboles.length,[0x4f7a3a,0x6d9455,0x39602f],(o,i)=>{o.position.set(arboles[i][0],.4,arboles[i][1]);const e=.7+azar()*.6;o.scale.set(e,e*1.2,e);o.rotation.set(0,azar()*6,0)});
+const chicos=rotulos.map(([t,x,z,centro])=>{const l=document.createElement("canvas");l.width=512;l.height=96;const g=l.getContext("2d");g.font="bold 52px Nunito,sans-serif";g.textAlign="center";g.textBaseline="middle";g.lineWidth=10;g.strokeStyle="#000";g.strokeText(t,256,48);g.fillStyle="#fff";g.fillText(t,256,48);
+  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(l),depthTest:false,fog:false,sizeAttenuation:false}));s.scale.set(.17,.032,1);s.position.set(x,1.4,z);s.userData.centro=centro;s.visible=false;escena.add(s);return s});
+nube(new T.ConeGeometry(.6,1.8,5),2600,[0x24452c,0x2f5534,0x1d3a27],o=>{let v;do{v=new T.Vector3(azar()*190-95,0,azar()*200-100)}while(C.some(c=>v.distanceTo(P(c[1],c[2]))<R(c)+1.5));const e=.6+azar()*.8;o.position.set(v.x,.9*e,v.z);o.scale.set(e,e,e);o.rotation.set(0,0,0)});
+const marcas=C.map((c,i)=>{const l=document.createElement("canvas");l.width=512;l.height=128;const g=l.getContext("2d");g.fillStyle="#cc003a";g.fillRect(16,20,480,88);g.fillStyle="#fff";g.font="64px Bebas Neue,Impact,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(c[0],256,68);
+  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(l),depthTest:false,fog:false,sizeAttenuation:false}));s.scale.set(.16,.04,1);s.position.copy(P(c[1],c[2])).y=c[3]>100?9:4;s.userData.i=i;escena.add(s);return s});
+const zombis=nube(new T.CylinderGeometry(.12,.12,.6,5),220,[0x9bd06a],(o,i)=>{o.position.set(0,-5,0)});
+const inicio={x:0,z:0,d:175,a:0,e:.9},meta={...inicio},ya={...inicio,d:320,a:-1.2};
+const limita=()=>{meta.d=Math.min(260,Math.max(5,meta.d));meta.e=Math.min(1.45,Math.max(.25,meta.e));meta.x=Math.max(-80,Math.min(80,meta.x));meta.z=Math.max(-85,Math.min(85,meta.z))};
+const elige=i=>{const c=C[i],p=P(c[1],c[2]);Object.assign(meta,{x:p.x,z:p.z,d:R(c)*2.6+4,e:.62,a:.785});
+  ficha.innerHTML=`<h3>${c[0]}</h3><p>${c[5]}</p><p>Peligro: <b>${c[4]}</b>. <a href="encuesta.html" style="color:#fff">Votar en la encuesta</a></p>`};
+const dedos=new Map();let recorrido=0;const el=ren.domElement,rayo=new T.Raycaster();
+el.oncontextmenu=e=>e.preventDefault();
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);dedos.set(e.pointerId,[e.clientX,e.clientY]);if(dedos.size===1)recorrido=0};
+el.onpointermove=e=>{const antes=dedos.get(e.pointerId);if(!antes)return;const dx=e.clientX-antes[0],dy=e.clientY-antes[1];recorrido+=Math.abs(dx)+Math.abs(dy);
+  if(dedos.size===2){const otro=[...dedos].find(d=>d[0]!==e.pointerId)[1];meta.d*=Math.hypot(antes[0]-otro[0],antes[1]-otro[1])/(Math.hypot(e.clientX-otro[0],e.clientY-otro[1])||1)}
+  else if(e.buttons===2||e.shiftKey){const k=meta.d/600,s=Math.sin(meta.a),c=Math.cos(meta.a);meta.x-=(dx*c+dy*s)*k;meta.z-=(dy*c-dx*s)*k}
+  else{meta.a-=dx*.006;meta.e+=dy*.005}
+  dedos.set(e.pointerId,[e.clientX,e.clientY]);limita()};
+el.onpointerup=e=>{dedos.delete(e.pointerId);if(recorrido<6){const r=el.getBoundingClientRect();rayo.setFromCamera(new T.Vector2((e.clientX-r.x)/r.width*2-1,1-(e.clientY-r.y)/r.height*2),cam);const h=rayo.intersectObjects(marcas)[0];if(h)elige(h.object.userData.i)}};
+el.onpointercancel=e=>dedos.delete(e.pointerId);
+el.addEventListener("wheel",e=>{e.preventDefault();meta.d*=e.deltaY>0?1.12:.89;limita()},{passive:false});
+document.querySelectorAll(".zoom button").forEach(b=>b.onclick=()=>{const f=+b.dataset.z;f?meta.d*=f:Object.assign(meta,inicio);limita()});
+C.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.textContent=c[0];b.onclick=()=>elige(i);botones.append(b)});
+let noche=false;const luz=document.createElement("button");luz.type="button";luz.textContent="Día / noche";
+luz.onclick=()=>{noche=!noche;cielo.set(noche?0x070b14:0x6f93ab);escena.fog.color.copy(cielo);amb.intensity=noche?.3:.8;sol.intensity=noche?.15:.8};botones.append(luz);
+const mide=()=>{const w=caja.clientWidth,h=caja.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(mide).observe(caja);mide();
+let visible=true;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(caja);
+ren.setAnimationLoop(t=>{if(!visible)return;
+  for(const k in ya)ya[k]+=(meta[k]-ya[k])*.07;
+  cam.position.set(ya.x+Math.sin(ya.a)*Math.cos(ya.e)*ya.d,Math.sin(ya.e)*ya.d,ya.z+Math.cos(ya.a)*Math.cos(ya.e)*ya.d);cam.lookAt(ya.x,0,ya.z);
+  for(let i=0;i<220;i++){const c=C[i%C.length],p=P(c[1],c[2]),r=1+(i*7%20)/20*Math.sqrt(c[3])*.65,a=i*2.4+t*.00008*(i%2?1:-1);o.position.set(p.x+Math.cos(a)*r,.3,p.z+Math.sin(a)*r);o.scale.set(1,1,1);o.rotation.set(0,0,Math.sin(t*.004+i)*.15);o.updateMatrix();zombis.setMatrixAt(i,o.matrix)}
+  zombis.instanceMatrix.needsUpdate=true;chicos.forEach(s=>s.visible=ya.d<45&&Math.hypot(s.userData.centro.x-ya.x,s.userData.centro.z-ya.z)<6);ren.render(escena,cam)});
+}catch(err){console.error(err);caja.textContent="Tu navegador no puede mostrar el mapa 3D."}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta del server de Project Zomboid</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,#4a7291,#14191d 60%) fixed;color:#fff;font:17px/1.6 Nunito,sans-serif;padding:32px 18px}
+main{max-width:640px;margin:auto}
+h1{font:400 clamp(3rem,12vw,5rem)/1 "Bebas Neue",Impact,sans-serif;margin:20px 0}
+a{color:#fff}
+fieldset{border:0;background:#222b31;padding:20px;margin-bottom:16px}
+legend{float:left;width:100%;font-weight:700;margin-bottom:12px}
+.ops{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.op input{position:absolute;opacity:0}
+.op span{display:block;padding:9px 16px;border:1px solid #3a474f;cursor:pointer;transition:.2s}
+.op span:hover{translate:0 -3px;border-color:#cc003a}
+.op input:checked+span{background:#cc003a;border-color:#cc003a}
+.op input:focus-visible+span{outline:3px solid #ffd166}
+.texto{width:100%;font:inherit;padding:12px;background:#14191d;color:#fff;border:1px solid #3a474f}
+button{font:700 1.1rem Nunito,sans-serif;background:#cc003a;color:#fff;border:0;padding:15px 30px;cursor:pointer}
+button:disabled{opacity:.5}
+#estado{margin-top:12px}
+.miel{display:none}
+:root{--fondo:#0e1418;--panel:#172026;--borde:#2b3a43;--texto:#eef1ee;--suave:#a9bac2;--rojo:#c8102e;--sale:cubic-bezier(.23,1,.32,1)}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+button,.cajas a,.steam{transition:transform .16s var(--sale),background-color .2s,border-color .2s,filter .2s}
+button:active,.cajas a:active,.steam:active{transform:scale(.97)!important}
+body{background:linear-gradient(#0e141800,var(--fondo) 520px),radial-gradient(circle at 60% 0,#5d89a6,#1d3045 500px,var(--fondo) 800px);color:var(--texto);padding:0 24px 80px}
+body::before{content:"";position:fixed;inset:-200px 0 0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 37px,#ffffff14 37px 38px,transparent 38px 71px);animation:lluvia .5s linear infinite}
+@keyframes lluvia{to{transform:translate(-52px,195px)}}
+main{position:relative;max-width:720px}
+.volver{display:inline-block;margin-top:24px}
+h1{font-size:clamp(4rem,15vw,7rem);line-height:.92;margin:40px 0 32px;max-width:8ch}
+.avance{position:sticky;top:0;height:5px;background:var(--borde);z-index:2;margin-bottom:24px}
+.avance i{display:block;height:100%;background:var(--rojo);transform-origin:left;transform:scaleX(0);transition:transform .25s var(--sale)}
+fieldset{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:24px}
+legend{font:400 1.7rem "Bebas Neue",Impact,sans-serif;letter-spacing:.05em}
+.op span{border-radius:4px;border-color:var(--borde)}
+.texto{border-radius:4px}
+button{width:100%;border-radius:4px;font-size:1.2rem}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="projectburpao.html">Volver al inicio</a>
+  <h1>Encuesta del server</h1>
+  <div class="avance" aria-hidden="true"><i></i></div>
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="a349150e-c8b8-4e70-85c8-1b93fd60fc8f">
+    <input type="hidden" name="subject" value="Encuesta Project Zomboid">
+    <fieldset><legend>Tu nombre</legend><div class="ops"><input class="texto" name="Nombre" maxlength="20" required></div></fieldset>
+    <fieldset><legend>¿Ciudad donde aparezcamos?</legend><div class="ops"><label class="op"><input type="radio" name="Ciudad donde aparezcamos" value="Muldraugh" required><span>Muldraugh</span></label><label class="op"><input type="radio" name="Ciudad donde aparezcamos" value="West Point" required><span>West Point</span></label><label class="op"><input type="radio" name="Ciudad donde aparezcamos" value="Rosewood" required><span>Rosewood</span></label><label class="op"><input type="radio" name="Ciudad donde aparezcamos" value="Riverside" required><span>Riverside</span></label><label class="op"><input type="radio" name="Ciudad donde aparezcamos" value="Louisville" required><span>Louisville</span></label><label class="op"><input type="radio" name="Ciudad donde aparezcamos" value="March Ridge" required><span>March Ridge</span></label></div></fieldset>
+    <fieldset><legend>¿Queréis más mods?</legend><div class="ops"><label class="op"><input type="radio" name="Quereis mas mods" value="Sí" required><span>Sí</span></label><label class="op"><input type="radio" name="Quereis mas mods" value="No" required><span>No</span></label><label class="op"><input type="radio" name="Quereis mas mods" value="Me da igual" required><span>Me da igual</span></label></div></fieldset>
+    <fieldset><legend>Si queréis alguno, ¿cuál?</legend><div class="ops"><input class="texto" name="Mods sugeridos" maxlength="300"></div></fieldset>
+    <fieldset><legend>¿Preferís ir juntos o cada uno con quien quiera?</legend><div class="ops"><label class="op"><input type="radio" name="Juntos o por libre" value="Todos juntos" required><span>Todos juntos</span></label><label class="op"><input type="radio" name="Juntos o por libre" value="Cada uno con quien quiera" required><span>Cada uno con quien quiera</span></label></div></fieldset>
+    <input type="checkbox" name="botcheck" class="miel" tabindex="-1">
+    <button>Enviar respuestas</button>
+  </form>
+</main>
+<script>
+const f=document.querySelector("form"),barra=document.querySelector(".avance i");
+const mide=()=>{const n=["Nombre","Ciudad donde aparezcamos","Quereis mas mods","Juntos o por libre"],d=new FormData(f);barra.style.transform=`scaleX(${n.filter(k=>String(d.get(k)||"").trim()).length/n.length})`};
+f.addEventListener("input",mide);mide();
+</script>
+</body>
+</html>
